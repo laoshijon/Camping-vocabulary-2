@@ -4,48 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Let's Go Camping! | ESL Adventure</title>
+
 <style>
-:root{--forest:#153d35;--mint:#dff5e9;--cream:#fff9ec;--sun:#ffd166;--coral:#ef6b55;--ink:#20312d}
+:root{
+--forest:#153d35;
+--mint:#dff5e9;
+--cream:#fff9ec;
+--sun:#ffd166;
+--coral:#ef6b55;
+--ink:#20312d
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--mint);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+
+body{
+margin:0;
+background:var(--mint);
+color:var(--ink);
+font-family:system-ui,Arial,sans-serif
+}
+
 .app{max-width:1000px;margin:auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px 16px;color:var(--forest);font-weight:900}
-.pill{background:white;border-radius:30px;padding:8px 13px}
-.hero,.panel{border-radius:24px;padding:clamp(20px,5vw,42px);margin:16px 0;box-shadow:0 10px 28px #153d3518}
-.hero{background:linear-gradient(135deg,#153d35,#34765d);color:white;text-align:center}
-.hero h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:10px}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:8px 2px 16px;
+color:var(--forest);
+font-weight:900
+}
+
+.pill{
+background:white;
+border-radius:30px;
+padding:8px 13px
+}
+
+.hero,.panel{
+border-radius:24px;
+padding:clamp(20px,5vw,42px);
+margin:16px 0;
+box-shadow:0 10px 28px #153d3518
+}
+
+.hero{
+background:linear-gradient(135deg,#153d35,#34765d);
+color:white;
+text-align:center
+}
+
+.hero h1{
+font-size:clamp(2.5rem,8vw,4.5rem);
+margin:10px
+}
+
 .hero p{font-size:1.15rem;line-height:1.5}
+
 .art{font-size:clamp(3rem,10vw,5rem)}
+
 .panel{background:var(--cream)}
-h2{color:var(--forest);margin:0 0 8px;font-size:clamp(1.5rem,4vw,2rem)}
+
+h2{
+color:var(--forest);
+margin:0 0 8px;
+font-size:clamp(1.5rem,4vw,2rem)
+}
+
 .sub{color:#63756e;margin:0 0 18px}
-.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:850;background:var(--sun);color:#493710;cursor:pointer}
-.secondary{background:white;border:2px solid #d5e8dc;color:var(--forest)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.word{background:white;border:2px solid #d5e8dc;border-radius:17px;padding:16px 8px;min-height:135px;display:grid;place-items:center;gap:6px;color:var(--ink);font-size:1.05rem;font-weight:800;cursor:pointer}
-.emoji{font-size:2.7rem}
+
+.btn{
+border:0;
+border-radius:13px;
+padding:12px 18px;
+font-weight:850;
+background:var(--sun);
+color:#493710;
+cursor:pointer
+}
+
+.secondary{
+background:white;
+border:2px solid #d5e8dc;
+color:var(--forest)
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:12px
+}
+
+.word{
+background:white;
+border:2px solid #d5e8dc;
+border-radius:17px;
+padding:16px 8px;
+min-height:145px;
+display:grid;
+place-items:center;
+gap:6px;
+color:var(--ink);
+font-size:1.05rem;
+font-weight:800;
+cursor:pointer
+}
+
+.emoji{
+font-size:2.7rem;
+display:flex;
+align-items:center;
+justify-content:center
+}
+
+.emoji svg{
+width:85px;
+height:85px;
+display:block
+}
+
 .hint{font-size:.8rem;color:#4c83c3}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.box{padding:15px;border-radius:17px;background:#eef5ff}
+
+.cols{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+
+.box{
+padding:15px;
+border-radius:17px;
+background:#eef5ff
+}
+
 .box:nth-child(2){background:#fff0df}
+
 .box h3{margin:0 0 8px;color:var(--forest)}
-.phrase,.line{display:block;width:100%;border:0;border-radius:12px;background:white;padding:12px;margin:8px 0;text-align:left;color:var(--ink);font-weight:650;cursor:pointer}
+
+.phrase,.line{
+display:block;
+width:100%;
+border:0;
+border-radius:12px;
+background:white;
+padding:12px;
+margin:8px 0;
+text-align:left;
+color:var(--ink);
+font-weight:650;
+cursor:pointer
+}
+
 .line{border:2px solid #e0e9df}
-.quiz{max-width:720px;margin:auto;background:white;border:2px solid #e2e9e0;border-radius:20px;padding:20px;text-align:center}
-.q{font-size:clamp(1.3rem,4vw,2rem);font-weight:900;color:var(--forest);margin:14px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.opt{border:2px solid #d7e5db;background:#f8fcf8;border-radius:14px;padding:14px 8px;font-weight:800;cursor:pointer;min-height:78px}
-.opt.correct{background:#d9f8df;border-color:#36a85a}
-.opt.wrong{background:#ffe1dc;border-color:var(--coral)}
-.feedback{min-height:40px;font-weight:850;margin:12px}
+
+.quiz{
+max-width:720px;
+margin:auto;
+background:white;
+border:2px solid #e2e9e0;
+border-radius:20px;
+padding:20px;
+text-align:center
+}
+
+.q{
+font-size:clamp(1.3rem,4vw,2rem);
+font-weight:900;
+color:var(--forest);
+margin:14px
+}
+
+.opts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px
+}
+
+.opt{
+border:2px solid #d7e5db;
+background:#f8fcf8;
+border-radius:14px;
+padding:14px 8px;
+font-weight:800;
+cursor:pointer;
+min-height:100px
+}
+
+.opt.correct{
+background:#d9f8df;
+border-color:#36a85a
+}
+
+.opt.wrong{
+background:#ffe1dc;
+border-color:var(--coral)
+}
+
+.opt .emoji svg{
+width:75px;
+height:75px
+}
+
+.feedback{
+min-height:40px;
+font-weight:850;
+margin:12px
+}
+
 .good{color:#168044}
 .try{color:#bd493a}
-footer{text-align:center;color:#63756e;padding:20px}
-@media(max-width:600px){.cols{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opt{min-height:60px}}
+
+footer{
+text-align:center;
+color:#63756e;
+padding:20px
+}
+
+@media(max-width:600px){
+.cols{grid-template-columns:1fr}
+.opts{grid-template-columns:1fr}
+.opt{min-height:90px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header>
 <span>🏕️ CAMPING ENGLISH</span>
 <span class="pill" id="score">⭐ 0 points</span>
@@ -55,7 +242,9 @@ footer{text-align:center;color:#63756e;padding:20px}
 <div class="art">⛺ 🔥 🦉</div>
 <h1>Let's Go Camping!</h1>
 <p>Learn camping words, listen and repeat, practice a conversation, and finish with a fun quiz.</p>
-<button class="btn" onclick="document.querySelector('#vocab').scrollIntoView({behavior:'smooth'})">Start the adventure →</button>
+<button class="btn" onclick="document.querySelector('#vocab').scrollIntoView({behavior:'smooth'})">
+Start the adventure →
+</button>
 </section>
 
 <section class="panel" id="vocab">
@@ -67,9 +256,17 @@ footer{text-align:center;color:#63756e;padding:20px}
 <section class="panel">
 <h2>2. Useful phrases</h2>
 <p class="sub">Listen, repeat, and practice with a partner.</p>
+
 <div class="cols">
-<div class="box"><h3>🧒 Ask a question</h3><div id="questions"></div></div>
-<div class="box"><h3>👧 Give an answer</h3><div id="answers"></div></div>
+<div class="box">
+<h3>🧒 Ask a question</h3>
+<div id="questions"></div>
+</div>
+
+<div class="box">
+<h3>👧 Give an answer</h3>
+<div id="answers"></div>
+</div>
 </div>
 </section>
 
@@ -83,35 +280,124 @@ footer{text-align:center;color:#63756e;padding:20px}
 <section class="panel" id="quiz">
 <h2>4. Camping challenge</h2>
 <p class="sub">Choose the best answer. You can do it!</p>
+
 <div class="quiz">
-<div id="count">Question 1 of 12</div>
+<div id="count">Question 1 of 11</div>
 <div class="q" id="question"></div>
 <div class="art" id="picture"></div>
 <div class="opts" id="options"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
-<button class="btn secondary" onclick="speak(data[index].q)">🔊 Hear question</button>
-<button class="btn" id="next" disabled>Next question →</button>
+
+<button class="btn secondary" onclick="speak(data[index].q)">
+🔊 Hear question
+</button>
+
+<button class="btn" id="next" disabled>
+Next question →
+</button>
 </div>
 </section>
 
-<footer>Great work, campers! 🌲 Keep practicing your English every day.</footer>
+<footer>
+Great work, campers! 🌲 Keep practicing your English every day.
+</footer>
+
 </div>
 
 <script>
+
+// CAMPING EQUIPMENT ILLUSTRATIONS
+
+const sleepingBagSVG = `
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="106" rx="46" ry="7" fill="#dce9e5"/>
+<path d="M19 82 Q12 69 25 55 L65 17 Q82 3 101 19 Q113 30 101 46 L55 101 Q34 109 19 82Z"
+fill="#1479bd" stroke="#164c78" stroke-width="4"/>
+<path d="M65 20 Q81 7 98 21 Q108 31 97 43 L83 57 L53 37Z"
+fill="#f29b32" stroke="#164c78" stroke-width="3"/>
+<path d="M58 26 Q75 16 88 29 L79 46 L54 34Z"
+fill="#273b50" stroke="#164c78" stroke-width="3"/>
+<path d="M24 77 Q34 91 50 86 L87 48"
+fill="none" stroke="#a5d9f3" stroke-width="3"/>
+<path d="M30 61 Q43 69 54 78 M43 47 Q55 55 66 64 M57 34 Q68 43 78 52"
+fill="none" stroke="#65b8e9" stroke-width="4" stroke-linecap="round"/>
+<path d="M25 84 L86 48" stroke="#dceaf1" stroke-width="4" stroke-linecap="round"/>
+<path d="M78 48 L87 54 L93 46 L86 40Z"
+fill="#e3e7eb" stroke="#344b59" stroke-width="2"/>
+</svg>`;
+
+const waterBottleSVG = `
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="108" rx="27" ry="6" fill="#dce9e5"/>
+<path d="M45 12 H75 V25 H45Z"
+fill="#273b50" stroke="#172e40" stroke-width="3"/>
+<path d="M41 20 H79 V29 H41Z"
+fill="#263e50" stroke="#172e40" stroke-width="3"/>
+<path d="M43 29 Q36 37 36 48 V94 Q36 103 47 104 H73 Q84 103 84 94 V48 Q84 37 77 29Z"
+fill="#078bd1" stroke="#145779" stroke-width="4"/>
+<path d="M43 44 H77 V91 Q77 97 70 97 H50 Q43 97 43 91Z"
+fill="#38b9ee"/>
+<path d="M48 49 V83"
+stroke="#b7edff" stroke-width="6" stroke-linecap="round"/>
+<path d="M52 15 H68" stroke="#778b99" stroke-width="3"/>
+<path d="M47 61 Q60 50 73 61" fill="none" stroke="#d4f4ff" stroke-width="2"/>
+<path d="M48 73 Q60 64 72 73" fill="none" stroke="#d4f4ff" stroke-width="2"/>
+<path d="M49 80 L60 67 L71 80" fill="none" stroke="white" stroke-width="3"/>
+</svg>`;
+
+const campingLampSVG = `
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="108" rx="34" ry="6" fill="#dce9e5"/>
+<path d="M39 30 Q39 7 60 7 Q81 7 81 30"
+fill="none" stroke="#273d36" stroke-width="7" stroke-linecap="round"/>
+<path d="M38 28 H82 L91 43 V83 L79 99 H41 L29 83 V43Z"
+fill="#356d43" stroke="#24462f" stroke-width="4"/>
+<path d="M43 34 H77 L83 46 V79 L74 91 H46 L37 79 V46Z"
+fill="#f4d16a" stroke="#6b693b" stroke-width="3"/>
+<path d="M60 38 L72 51 V76 L60 87 L48 76 V51Z"
+fill="#fff2a5"/>
+<path d="M60 44 V81" stroke="#fffce0" stroke-width="5" stroke-linecap="round"/>
+<path d="M33 45 H87 M33 81 H87"
+stroke="#263d32" stroke-width="4"/>
+<path d="M37 30 H83" stroke="#263d32" stroke-width="5"/>
+<path d="M43 98 H77 L82 105 H38Z"
+fill="#263d32"/>
+<circle cx="60" cy="96" r="5" fill="#273d36"/>
+</svg>`;
+
+const hammockSVG = `
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="108" rx="52" ry="7" fill="#dce9e5"/>
+<rect x="14" y="22" width="14" height="84" rx="3" fill="#8a5a33" stroke="#4e3119" stroke-width="4"/>
+<rect x="92" y="22" width="14" height="84" rx="3" fill="#8a5a33" stroke="#4e3119" stroke-width="4"/>
+<circle cx="21" cy="20" r="16" fill="#356d43" stroke="#24462f" stroke-width="4"/>
+<circle cx="99" cy="20" r="16" fill="#356d43" stroke="#24462f" stroke-width="4"/>
+<path d="M30 46 Q60 80 90 46 Q60 112 30 46Z"
+fill="#f29b32" stroke="#8a4f0f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 54 Q60 78 82 54"
+fill="none" stroke="#ffd9a0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="29" cy="46" r="4" fill="#e3e7eb" stroke="#344b59" stroke-width="2"/>
+<circle cx="91" cy="46" r="4" fill="#e3e7eb" stroke="#344b59" stroke-width="2"/>
+</svg>`;
+
+// VOCABULARY
+
 const vocab=[
 ['⛺','tent'],
 ['🔥','campfire'],
-['🛌','sleeping bag'],
+[sleepingBagSVG,'sleeping bag'],
 ['🔦','flashlight'],
-['🌳','hammock'],
+[hammockSVG,'hammock'],
 ['🦗','cricket'],
 ['🐿️','squirrel'],
 ['🦉','owl'],
 ['🐕','dog'],
 ['🍖','barbecue'],
-['🧴','water bottle'],
-['🏕️','camping lamp']
+[waterBottleSVG,'water bottle'],
+[campingLampSVG,'lamp']
 ];
+
+// USEFUL PHRASES
 
 const ask=[
 'Do you have a flashlight?',
@@ -123,6 +409,8 @@ const answer=[
 'The sleeping bag is in the tent.'
 ];
 
+// CONVERSATION
+
 const talk=[
 ['🧒',"Let's set up the tent."],
 ['👧','OK! Where is the flashlight?'],
@@ -132,20 +420,23 @@ const talk=[
 ['👧','Great! I have my water bottle.']
 ];
 
+// QUIZ QUESTIONS
+
 const data=[
 ['Which one is soft and comfy?','sleeping bag',['sleeping bag','campfire','flashlight']],
 ['Which one is hot?','campfire',['campfire','hammock','owl']],
 ['Which one is yummy?','barbecue',['barbecue','lamp','cricket']],
 ['Which one helps you see in the dark?','flashlight',['flashlight','dog','hammock']],
 ['Which one can you sleep in?','tent',['tent','cricket','squirrel']],
-['Which one can you swing in?','hammock',['hammock','campfire','water bottle']],
 ['Which animal can bark?','dog',['dog','owl','cricket']],
 ['Which animal is awake at night?','owl',['owl','tent','barbecue']],
 ['Where is the owl?','The owl is in the tree.',['The owl is in the tree.','The owl is in the water.','The owl is next to the fire.'],'🦉'],
 ['Where is the barbecue?','The barbecue is next to the campfire.',['The barbecue is next to the campfire.','The barbecue is in the tree.','The barbecue is in the water.'],'🍖'],
 ['Where is the dog?','The dog is next to the tent.',['The dog is next to the tent.','The dog is in the tree.','The dog is in the water.'],'🐕'],
-['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock'],'🧴']
+['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock'],waterBottleSVG]
 ];
+
+// AUDIO
 
 function speak(t){
  if(!('speechSynthesis' in window)){
@@ -159,6 +450,59 @@ function speak(t){
  speechSynthesis.speak(u);
 }
 
+// ACHIEVEMENT SOUND
+
+let audioCtx;
+
+function playCorrectSound(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audioCtx=audioCtx||new AC();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+
+  const t0=audioCtx.currentTime+0.02;
+  const notes=[[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.27]];
+
+  notes.forEach(([f,d],i)=>{
+   const o=audioCtx.createOscillator();
+   const g=audioCtx.createGain();
+   const s=t0+d;
+   const dur=i===notes.length-1?.5:.12;
+
+   o.type='square';
+   o.frequency.value=f;
+
+   g.gain.setValueAtTime(0.0001,s);
+   g.gain.exponentialRampToValueAtTime(0.1,s+0.01);
+   g.gain.exponentialRampToValueAtTime(0.0001,s+dur);
+
+   o.connect(g);
+   g.connect(audioCtx.destination);
+   o.start(s);
+   o.stop(s+dur+0.05);
+  });
+
+  const sp=audioCtx.createOscillator();
+  const sg=audioCtx.createGain();
+  const ss=t0+.27;
+
+  sp.type='triangle';
+  sp.frequency.value=2093;
+
+  sg.gain.setValueAtTime(0.0001,ss);
+  sg.gain.exponentialRampToValueAtTime(0.05,ss+0.02);
+  sg.gain.exponentialRampToValueAtTime(0.0001,ss+.5);
+
+  sp.connect(sg);
+  sg.connect(audioCtx.destination);
+  sp.start(ss);
+  sp.stop(ss+.55);
+ }catch(e){}
+}
+
+// BUTTON CREATION
+
 function button(parent,txt,cls,fn){
  let b=document.createElement('button');
  b.className=cls;
@@ -167,16 +511,41 @@ function button(parent,txt,cls,fn){
  parent.appendChild(b);
 }
 
+// ICON DISPLAY
+
+function iconMarkup(icon){
+ if(typeof icon==='string' && icon.trim().startsWith('<svg')){
+  return icon;
+ }
+ return icon;
+}
+
+// VOCABULARY CARDS
+
 vocab.forEach(([e,w])=>{
  let b=document.createElement('button');
  b.className='word';
- b.innerHTML=`<span class="emoji">${e}</span><strong>${w}</strong><span class="hint">🔊 TAP TO LISTEN</span>`;
+
+ b.innerHTML=`
+ <span class="emoji">${iconMarkup(e)}</span>
+ <strong>${w}</strong>
+ <span class="hint">🔊 TAP TO LISTEN</span>`;
+
  b.onclick=()=>speak(w);
  words.appendChild(b);
 });
 
-ask.forEach(t=>button(questions,'🔊 '+t,'phrase',()=>speak(t)));
-answer.forEach(t=>button(answers,'🔊 '+t,'phrase',()=>speak(t)));
+// USEFUL PHRASES
+
+ask.forEach(t=>button(
+ questions,'🔊 '+t,'phrase',()=>speak(t)
+));
+
+answer.forEach(t=>button(
+ answers,'🔊 '+t,'phrase',()=>speak(t)
+));
+
+// DIALOGUE
 
 talk.forEach(([who,t])=>{
  let b=document.createElement('button');
@@ -189,77 +558,139 @@ talk.forEach(([who,t])=>{
 function playAll(){
  speechSynthesis.cancel();
  let i=0;
+
  function next(){
   if(i>=talk.length)return;
+
   let u=new SpeechSynthesisUtterance(talk[i++][1]);
   u.lang='en-US';
   u.rate=.86;
   u.onend=next;
   speechSynthesis.speak(u);
  }
+
  next();
 }
+
+// QUIZ
 
 let index=0,score=0,done=false;
 
 function render(){
+
  done=false;
+
  let q=data[index];
+
  count.textContent=`Question ${index+1} of ${data.length}`;
  question.textContent=q[0];
- picture.textContent=q[3]||'';
+
+ picture.innerHTML='';
+
+ if(q[3]){
+  if(q[3].trim().startsWith('<svg')){
+   picture.innerHTML=q[3];
+  }else{
+   picture.textContent=q[3];
+  }
+ }
+
  feedback.textContent='';
  feedback.className='feedback';
+
  next.disabled=true;
  options.innerHTML='';
+
  [...q[2]].sort(()=>Math.random()-.5).forEach(t=>{
+
   let b=document.createElement('button');
   b.className='opt';
+
   let v=vocab.find(x=>x[1]===t);
-  b.innerHTML=v?`<span class="emoji">${v[0]}</span><br>${t}`:t;
+
+  if(v){
+   b.innerHTML=`
+   <span class="emoji">${iconMarkup(v[0])}</span>
+   <br>${t}`;
+  }else{
+   b.textContent=t;
+  }
+
+  b.dataset.answer=t;
   b.onclick=()=>choose(b,t,q);
+
   options.appendChild(b);
  });
 }
 
 function choose(b,t,q){
+
  if(done)return;
+
  done=true;
+
  let ok=t===q[1];
+
  if(ok){
+
   score++;
+
   document.getElementById('score').textContent='⭐ '+score+' points';
+
   feedback.textContent='⭐ Excellent! That is correct!';
   feedback.className='feedback good';
-  speak('Excellent! That is correct!');
+
+  playCorrectSound();
+  setTimeout(()=>speak('Excellent! That is correct!'),700);
+
  }else{
+
   feedback.textContent='Good try! The answer is: '+q[1];
   feedback.className='feedback try';
+
   speak('Good try. The answer is '+q[1]);
  }
+
  document.querySelectorAll('.opt').forEach(x=>{
+
   x.disabled=true;
-  if(x.textContent.trim()===q[1])x.classList.add('correct');
+
+  if(x.dataset.answer===q[1]){
+   x.classList.add('correct');
+  }
  });
+
  b.classList.add(ok?'correct':'wrong');
+
  next.disabled=false;
 }
 
 next.onclick=()=>{
+
  if(index<data.length-1){
+
   index++;
   render();
+
  }else{
+
   document.querySelector('.quiz').innerHTML=`
+
   <div class="art">🏆</div>
+
   <h2>Adventure complete!</h2>
+
   <p>You earned <strong>${score} out of ${data.length}</strong> points.</p>
+
   <p>${score>=10?'Amazing work, camping expert!':'Nice effort! Practice the words and try again.'}</p>
-  <button class="btn" onclick="location.reload()">↻ Play again</button>`;
+
+  <button class="btn" onclick="location.reload()">↻ Play again</button>
+  `;
  }
 };
 
 render();
+
 </script>
 </body>
 </html>
