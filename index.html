@@ -99,24 +99,28 @@ footer{text-align:center;color:#63756e;padding:20px}
 
 <script>
 const vocab=[
-['⛺','tent'],['🔥','campfire'],['🛏️','sleeping bag'],
-['🔦','flashlight'],['🌳','hammock'],['🦗','cricket'],
-['🐿️','squirrel'],['🦉','owl'],['🐕','dog'],
-['🍖','barbecue'],['💧','water bottle'],['🏮','lamp']
+['⛺','tent'],
+['🔥','campfire'],
+['🛌','sleeping bag'],
+['🔦','flashlight'],
+['🌳','hammock'],
+['🦗','cricket'],
+['🐿️','squirrel'],
+['🦉','owl'],
+['🐕','dog'],
+['🍖','barbecue'],
+['🧴','water bottle'],
+['🏕️','camping lamp']
 ];
 
 const ask=[
-'Where is the flashlight?',
-'Do you have a sleeping bag?',
-'What do you hear?',
-'Can I have some water?'
+'Do you have a flashlight?',
+'Where is the sleeping bag?'
 ];
 
 const answer=[
-'It is in the tent.',
 'Yes, I do.',
-'I hear an owl.',
-'Yes. Here is my water bottle.'
+'The sleeping bag is in the tent.'
 ];
 
 const talk=[
@@ -140,7 +144,7 @@ const data=[
 ['Where is the owl?','The owl is in the tree.',['The owl is in the tree.','The owl is in the water.','The owl is next to the fire.'],'🦉'],
 ['Where is the barbecue?','The barbecue is next to the campfire.',['The barbecue is next to the campfire.','The barbecue is in the tree.','The barbecue is in the water.'],'🍖'],
 ['Where is the dog?','The dog is next to the tent.',['The dog is next to the tent.','The dog is in the tree.','The dog is in the water.'],'🐕'],
-['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock'],'💧']
+['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock'],'🧴']
 ];
 
 function speak(t){
