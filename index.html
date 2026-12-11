@@ -172,7 +172,8 @@ text-align:center
 font-size:clamp(1.3rem,4vw,2rem);
 font-weight:900;
 color:var(--forest);
-margin:14px
+margin:14px;
+cursor:pointer
 }
 
 .opts{
@@ -283,14 +284,10 @@ Start the adventure →
 
 <div class="quiz">
 <div id="count">Question 1 of 11</div>
-<div class="q" id="question"></div>
+<div class="q" id="question" role="button" tabindex="0" title="Tap to hear the question"></div>
 <div class="art" id="picture"></div>
 <div class="opts" id="options"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
-
-<button class="btn secondary" onclick="speak(data[index].q)">
-🔊 Hear question
-</button>
 
 <button class="btn" id="next" disabled>
 Next question →
@@ -583,7 +580,7 @@ function render(){
  let q=data[index];
 
  count.textContent=`Question ${index+1} of ${data.length}`;
- question.textContent=q[0];
+ question.textContent=q[0]+' 🔊';
 
  picture.innerHTML='';
 
@@ -637,11 +634,11 @@ function choose(b,t,q){
 
   document.getElementById('score').textContent='⭐ '+score+' points';
 
-  feedback.textContent='⭐ Excellent! That is correct!';
+  feedback.textContent='⭐ Correct!';
   feedback.className='feedback good';
 
   playCorrectSound();
-  setTimeout(()=>speak('Excellent! That is correct!'),700);
+  setTimeout(()=>speak('Correct!'),700);
 
  }else{
 
@@ -686,6 +683,15 @@ next.onclick=()=>{
 
   <button class="btn" onclick="location.reload()">↻ Play again</button>
   `;
+ }
+};
+
+question.onclick=()=>speak(data[index][0]);
+
+question.onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();
+  speak(data[index][0]);
  }
 };
 
