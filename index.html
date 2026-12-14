@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153d35">
 <title>Let's Go Camping! | ESL Adventure</title>
-<meta name="claude:search" content="A colourful English-learning game about camping for young learners. Tap picture cards to hear camping words, practise grammar by filling in blanks, hear a short conversation, then play an 10-question quiz with sounds and a score. Looks like a kids' educational app with tabs, speech bubbles and big buttons.">
+<meta name="claude:search" content="A colourful English-learning game about camping for young learners. Tap picture cards to hear camping words, practise grammar by filling in blanks, follow a short comic-style story, hunt for a hidden flashlight, then play a quiz with sounds and a score. Looks like a kids' educational app with tabs, speech bubbles and big buttons.">
 
 <style>
 :root{--forest:#153d35;--sun:#ffd166;--coral:#ef6b55;--ink:#20312d}
@@ -21,8 +21,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;pad
 .screen.on{display:flex}
 .tip{margin:0;text-align:center;font-weight:800;font-size:15px;color:var(--forest)}
 h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
-.words{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
-.card{--c:#4c9be8;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;background:#fff;border:3px solid var(--c);border-bottom-width:6px;border-radius:18px;font-weight:900;font-size:clamp(13px,3.8vw,17px);overflow:hidden}
+.words{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr);gap:8px}
+.card{--c:#4c9be8;min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:4px 8px;text-align:left;line-height:1.1;background:#fff;border:3px solid var(--c);border-bottom-width:6px;border-radius:18px;font-weight:900;font-size:clamp(14px,4vw,18px);overflow:hidden}
 .card:nth-child(5n+1){--c:#ef6b55}.card:nth-child(5n+2){--c:#ffb703}.card:nth-child(5n+3){--c:#3fbf7f}.card:nth-child(5n+4){--c:#9b6bdc}
 .ic{display:flex;align-items:center;justify-content:center;font-size:min(11vw,6dvh);line-height:1}
 .ic svg{height:min(15vw,8dvh);width:auto;display:block}
@@ -52,7 +52,8 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 .opt:disabled:not(.correct):not(.wrong){opacity:.6}
 .opt.correct{background:#d9f8df;border-color:#36a85a;animation:pop .4s}
 .opt.wrong{background:#ffe1dc;border-color:var(--coral);animation:wig .3s}
-.fb{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:16px}
+.fb{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:16px}
+.fb small{font-size:14px;font-weight:700;color:var(--ink)}
 .good{color:#168044}.try{color:#bd493a}
 .bot{display:flex;flex-direction:column;gap:4px}
 .res{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:18px;font-weight:800}
@@ -69,6 +70,38 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 .q .bl.ok{border-bottom-color:#36a85a;color:#168044}
 @keyframes pop{50%{transform:scale(1.08)}}
 @keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.scene{position:relative;flex:1;min-height:0;--u:min(1vw,.6dvh);border:4px solid #fff;border-radius:22px;overflow:hidden;background:linear-gradient(#bfe9ff 58%,#8bd77f 58%);cursor:pointer}
+.prop,.kid{position:absolute;transform:translate(-50%,-50%);line-height:1}
+.prop{font-size:calc(var(--u)*var(--s))}
+.prop svg{height:calc(var(--u)*var(--s));width:auto;display:block}
+.prop.new{animation:grow .5s}
+.kid{top:80%;font-size:calc(var(--u)*16)}
+#k1{left:14%}#k2{left:84%}
+.kid.say{animation:hop .5s}
+.sb{position:absolute;top:4%;width:80%;z-index:3;text-align:left;background:#fff;border:3px solid var(--forest);border-radius:18px;padding:8px 12px;font-weight:900;font-size:clamp(16px,4.6vw,20px);line-height:1.25}
+.sb.L{left:4%}.sb.R{right:4%}
+.sb::after{content:'';position:absolute;top:100%;border:10px solid transparent;border-top-color:var(--forest)}
+.sb.L::after{left:14%}.sb.R::after{right:14%}
+.sb.in{animation:bub .35s}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--sun)}
+.dots i.on{background:var(--coral);border-color:var(--coral)}
+@keyframes grow{0%{transform:translate(-50%,-50%) scale(0)}70%{transform:translate(-50%,-50%) scale(1.25)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes hop{50%{transform:translate(-50%,-75%)}}
+@keyframes bub{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.hgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
+.spot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;padding:4px;background:#fff;border:3px solid #cfe3d6;border-bottom-width:6px;border-radius:18px;font-weight:900;font-size:clamp(13px,3.8vw,16px);overflow:hidden}
+.spot.no{opacity:.45;border-color:#f3b4aa}
+.spot.no::after{content:'✖';position:absolute;top:2px;right:8px;color:var(--coral);font-size:18px}
+.spot.yes{background:#fff7d6;border-color:var(--sun);animation:pop .4s}
+.fl{position:absolute;font-size:min(8vw,4.5dvh);line-height:1}
+.p-in{left:50%;top:40%;transform:translate(-50%,-50%) scale(.7)}
+.p-next-to{right:6px;bottom:22px}
+.p-on{left:50%;top:0;transform:translateX(-50%)}
+.p-under{left:50%;bottom:0;transform:translateX(-50%)}
+.p-behind{right:6px;top:4px;opacity:.6}
+.p-in-front-of{left:6px;bottom:20px}
+.hd{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:104px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,7 +109,7 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 <div class="app">
 
 <header>
-<span>⛺ Let's Go Camping!</span>
+<span id="title">⛺ Let's Go Camping!</span>
 <span class="pill" id="score">⭐ 0 points</span>
 </header>
 
@@ -106,9 +139,25 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 </section>
 
 <section class="screen" id="talk-screen">
-<p class="tip">Tap a line to hear the conversation.</p>
-<div class="list" id="dialogue"></div>
-<button class="go" id="playall">▶ Play all</button>
+<p class="tip">Tap the picture to hear the story!</p>
+<div class="scene" id="scene">
+<div id="props"></div>
+<div class="kid" id="k1">🧒</div>
+<div class="kid" id="k2">👧</div>
+<button class="sb" id="cbub" hidden></button>
+</div>
+<div class="dots" id="dots"></div>
+<button class="go" id="cnext">▶ Start the story</button>
+</section>
+
+<section class="screen" id="hunt-screen">
+<p class="tip" id="htip"></p>
+<div class="hgrid" id="hgrid"></div>
+<div class="hd">
+<div class="bub L" id="hq" hidden><span class="av">🧒</span><span id="hqt"></span></div>
+<div class="bub R" id="ha" hidden><span class="av">👧</span><span id="hat"></span></div>
+</div>
+<button class="go" id="hbtn">🔄 Hide it again</button>
 </section>
 
 <section class="screen" id="quiz-screen">
@@ -137,6 +186,7 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 <button class="on" data-t="words-screen"><i>📖</i>Words</button>
 <button data-t="grammar-screen"><i>✏️</i>Grammar</button>
 <button data-t="talk-screen"><i>🗣️</i>Talk</button>
+<button data-t="hunt-screen"><i>🔦</i>Find it</button>
 <button data-t="quiz-screen"><i>🎮</i>Quiz</button>
 </nav>
 
@@ -144,7 +194,13 @@ h3{margin:4px 0 0;font-size:15px;color:var(--forest)}
 
 <script>
 
-// CAMPING EQUIPMENT ILLUSTRATIONS
+// ===== TOPIC CONTENT =====
+// For a new topic, change only this block (down to END TOPIC CONTENT).
+// Rules: 10 vocabulary words, 12 grammar sentences, up to 10 quiz questions.
+
+const TOPIC={title:"Let's Go Camping!",icon:'⛺'};
+
+// CUSTOM ICONS (SVG, only where no good emoji exists)
 
 const sleepingBagSVG = `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -183,26 +239,6 @@ stroke="#b7edff" stroke-width="6" stroke-linecap="round"/>
 <path d="M49 80 L60 67 L71 80" fill="none" stroke="white" stroke-width="3"/>
 </svg>`;
 
-const campingLampSVG = `
-<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="60" cy="108" rx="34" ry="6" fill="#dce9e5"/>
-<path d="M39 30 Q39 7 60 7 Q81 7 81 30"
-fill="none" stroke="#273d36" stroke-width="7" stroke-linecap="round"/>
-<path d="M38 28 H82 L91 43 V83 L79 99 H41 L29 83 V43Z"
-fill="#356d43" stroke="#24462f" stroke-width="4"/>
-<path d="M43 34 H77 L83 46 V79 L74 91 H46 L37 79 V46Z"
-fill="#f4d16a" stroke="#6b693b" stroke-width="3"/>
-<path d="M60 38 L72 51 V76 L60 87 L48 76 V51Z"
-fill="#fff2a5"/>
-<path d="M60 44 V81" stroke="#fffce0" stroke-width="5" stroke-linecap="round"/>
-<path d="M33 45 H87 M33 81 H87"
-stroke="#263d32" stroke-width="4"/>
-<path d="M37 30 H83" stroke="#263d32" stroke-width="5"/>
-<path d="M43 98 H77 L82 105 H38Z"
-fill="#263d32"/>
-<circle cx="60" cy="96" r="5" fill="#273d36"/>
-</svg>`;
-
 const hammockSVG = `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="60" cy="108" rx="52" ry="7" fill="#dce9e5"/>
@@ -229,24 +265,22 @@ const vocab=[
 ['🦗','cricket'],
 ['🐿️','squirrel'],
 ['🦉','owl'],
-['🐕','dog'],
 ['🍖','barbecue'],
-[waterBottleSVG,'water bottle'],
-[campingLampSVG,'lamp']
+[waterBottleSVG,'water bottle']
 ];
 
 // GRAMMAR: [sentence, correct word, choices]
 
 const grammar=[
-['I ___ in the hammock.','am',['am','is','are']],
+['I ___ in the tent.','am',['am','is','are']],
 ['The campfire ___ hot.','is',['am','is','are']],
 ['The owls ___ in the tree.','are',['am','is','are']],
-['My dog ___ not in the tent.','is',['am','is','are']],
+['The cricket ___ not in the tent.','is',['am','is','are']],
 ['We ___ near the barbecue.','are',['am','is','are']],
 ['I have ___ flashlight.','a',['a','an','the']],
 ['I see ___ owl in the tree.','an',['a','an','the']],
 ['There ___ two crickets here.','are',['is','are','has']],
-['He ___ a lamp.','has',['have','has','having']],
+['He ___ a hammock.','has',['have','has','having']],
 ['___ you have a water bottle?','Do',['Do','Does','Are']],
 ['A squirrel ___ climb a tree.','can',['can','cans','is']],
 ['The sleeping bag ___ wet last night.','was',['is','was','were']]
@@ -254,43 +288,88 @@ const grammar=[
 
 // CONVERSATION
 
+// Each line: [speaker, words, pictures that pop onto the scene: [picture, left %, top %, size]]
+
 const talk=[
-['🧒',"Let's set up the tent."],
-['👧','OK! Where is the flashlight?'],
-['🧒','It is in my bag. Look, a squirrel!'],
-['👧','I hear an owl and a cricket.'],
-['🧒',"Let's make a campfire and use the barbecue."],
-['👧','Great! I have my water bottle.']
+['🧒',"Let's set up the tent.",[['⛺',42,52,26]]],
+['👧','OK! Where is the flashlight?',[]],
+['🧒','It is in my bag. Look, a squirrel!',[['🎒',26,70,11],['🔦',35,68,8],['🌳',88,42,30],['🐿️',80,54,10]]],
+['👧','I hear an owl and a cricket.',[['🦉',88,30,11],['🦗',58,80,7]]],
+['🧒',"Let's make a campfire and use the barbecue.",[['🔥',52,72,14],['🍖',66,64,9]]],
+['👧','Great! I have my water bottle.',[[waterBottleSVG,72,84,12]]]
 ];
 
 // QUIZ QUESTIONS
 
+// Quiz: [question, answer, choices, picture or null, full sentence read aloud after answering]
+
 const data=[
-['Which one is soft and comfy?','sleeping bag',['sleeping bag','campfire','flashlight']],
-['Which one is hot?','campfire',['campfire','hammock','owl']],
-['Which one is yummy?','barbecue',['barbecue','lamp','cricket']],
-['Which one helps you see in the dark?','flashlight',['flashlight','dog','hammock']],
-['Which one can you sleep in?','tent',['tent','cricket','squirrel']],
-['Which animal can bark?','dog',['dog','owl','cricket']],
-['Which animal can fly?','owl',['owl','dog','squirrel']],
-['Which animal says chirp-chirp?','cricket',['cricket','dog','owl']],
-['Which animal climbs trees and eats nuts?','squirrel',['squirrel','dog','owl']],
-['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock']]
+['Which one is soft and comfy?','sleeping bag',['sleeping bag','campfire','flashlight'],null,'A sleeping bag is soft and comfy.'],
+['Which one is hot?','campfire',['campfire','hammock','owl'],null,'A campfire is hot.'],
+['Which one is yummy?','barbecue',['barbecue','tent','owl'],null,'The barbecue is yummy.'],
+['Which one helps you see in the dark?','flashlight',['flashlight','squirrel','hammock'],null,'A flashlight helps you see in the dark.'],
+['Which one can you sleep in?','tent',['tent','cricket','squirrel'],null,'You can sleep in a tent.'],
+['Which animal says hoot-hoot?','owl',['owl','squirrel','cricket'],null,'An owl says hoot-hoot.'],
+['Which animal says chirp-chirp?','cricket',['cricket','squirrel','owl'],null,'A cricket says chirp-chirp.'],
+['Which animal climbs trees and eats nuts?','squirrel',['squirrel','owl','cricket'],null,'A squirrel climbs trees and eats nuts.'],
+['What do you need when you are thirsty?','water bottle',['water bottle','sleeping bag','hammock'],null,'You need a water bottle when you are thirsty.']
 ];
 
 
 
+// FIND IT GAME: the thing to find, and the places to look: [picture, name, where it can be]
+
+const hunt={
+thing:['🔦','flashlight'],
+spots:[
+['⛺','tent','in'],
+['🔥','campfire','next to'],
+[sleepingBagSVG,'sleeping bag','on'],
+[hammockSVG,'hammock','under'],
+['🍖','barbecue','behind'],
+[waterBottleSVG,'water bottle','in front of']
+]
+};
+
+// ===== END TOPIC CONTENT =====
+
 // AUDIO
 
-function speak(t){
+let voiceF=null,voiceM=null;
+
+function pickVoices(){
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('en'));
+ if(!vs.length)return;
+ const q=v=>(/natural|neural|enhanced|premium/i.test(v.name)?3:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1)+(v.lang==='en-US'?1:0);
+ vs.sort((a,b)=>q(b)-q(a));
+ const male=/\b(daniel|alex|fred|aaron|guy|david|mark|james|george|ryan|christopher|eric|roger|male)\b/i;
+ const female=/\b(samantha|karen|zira|aria|jenny|susan|moira|tessa|victoria|female)\b/i;
+ voiceM=vs.find(v=>male.test(v.name))||null;
+ voiceF=vs.find(v=>female.test(v.name))||vs[0];
+ if(voiceM===voiceF)voiceM=null;
+}
+
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=pickVoices;
+
+function speak(t,who,cb){
  if(!('speechSynthesis' in window)){
   alert('Audio is not available in this browser.');
   return;
  }
  stopTalk();
- let u=new SpeechSynthesisUtterance(t);
+ if(!voiceF)pickVoices();
+ const u=new SpeechSynthesisUtterance(t);
+ const boy=who==='boy';
+ const v=boy&&voiceM?voiceM:voiceF;
  u.lang='en-US';
+ if(v){
+  u.voice=v;
+  u.lang=v.lang;
+ }
  u.rate=.86;
+ u.pitch=(boy&&!voiceM)?0.75:(who==='girl'?1.15:1);
+ const my=run;
+ u.onend=()=>{if(cb&&my===run)cb()};
  speechSynthesis.speak(u);
 }
 
@@ -350,6 +429,9 @@ function playCorrectSound(){
 const $=id=>document.getElementById(id);
 let run=0;
 
+$('title').textContent=TOPIC.icon+' '+TOPIC.title;
+document.title=TOPIC.title+' | ESL Adventure';
+
 function stopTalk(){
  run++;
  if('speechSynthesis' in window)speechSynthesis.cancel();
@@ -376,37 +458,66 @@ vocab.forEach(([e,w])=>{
  $('words').appendChild(b);
 });
 
-// PHRASES AND DIALOGUE
+// TALK: INTERACTIVE COMIC
 
-function bubble(p,who,t,side){
- const b=document.createElement('button');
- b.className='bub '+side;
- b.innerHTML=`<span class="av">${who}</span><span>${t} 🔊</span>`;
- b.onclick=()=>speak(t);
- p.appendChild(b);
+let ci=-1;
+
+talk.forEach(()=>$('dots').appendChild(document.createElement('i')));
+
+function comicLabel(){
+ $('cnext').textContent=ci<0?'▶ Start the story':ci>=talk.length-1?'↻ Read again':'Next ▶';
+ document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<=ci));
 }
 
-talk.forEach(([w,t])=>bubble($('dialogue'),w,t,w==='🧒'?'L':'R'));
+function comicShow(i){
+ ci=i;
+ const [who,t]=talk[i];
 
-$('playall').onclick=()=>{
- if(!('speechSynthesis' in window))return;
+ $('props').innerHTML='';
+ talk.slice(0,i+1).forEach((l,k)=>(l[2]||[]).forEach(([e,x,y,s])=>{
+  const d=document.createElement('div');
+  d.className='prop'+(k===i?' new':'');
+  d.style.cssText=`left:${x}%;top:${y}%;--s:${s}`;
+  if(e.trim().startsWith('<svg'))d.innerHTML=e;
+  else d.textContent=e;
+  $('props').appendChild(d);
+ }));
+
+ const b=$('cbub');
+ b.hidden=false;
+ b.className='sb '+(who==='🧒'?'L':'R');
+ b.textContent=t+' 🔊';
+ void b.offsetWidth;
+ b.classList.add('in');
+
+ $('k1').classList.remove('say');
+ $('k2').classList.remove('say');
+ const k=$(who==='🧒'?'k1':'k2');
+ void k.offsetWidth;
+ k.classList.add('say');
+
+ comicLabel();
+ speak(t,who==='🧒'?'boy':'girl');
+}
+
+function comicReset(){
  stopTalk();
- const my=run,lines=document.querySelectorAll('#dialogue .bub');
- let i=0;
- (function nextLine(){
-  if(my!==run)return;
-  if(i>=talk.length){
-   lines.forEach(l=>l.classList.remove('on'));
-   return;
-  }
-  lines.forEach((l,k)=>l.classList.toggle('on',k===i));
-  const u=new SpeechSynthesisUtterance(talk[i++][1]);
-  u.lang='en-US';
-  u.rate=.86;
-  u.onend=nextLine;
-  speechSynthesis.speak(u);
- })();
+ ci=-1;
+ $('props').innerHTML='';
+ $('cbub').hidden=true;
+ $('k1').classList.remove('say');
+ $('k2').classList.remove('say');
+ comicLabel();
+}
+
+$('cnext').onclick=()=>ci>=talk.length-1?comicReset():comicShow(ci+1);
+$('scene').onclick=()=>$('cnext').click();
+$('cbub').onclick=e=>{
+ e.stopPropagation();
+ speak(talk[ci][1],talk[ci][0]==='🧒'?'boy':'girl');
 };
+
+comicLabel();
 
 // QUIZ
 
@@ -467,14 +578,14 @@ function choose(b,t,q){
  if(ok){
   score++;
   $('score').textContent='⭐ '+score+' points';
-  f.textContent='⭐ Correct!';
+  f.innerHTML='⭐ Correct!<small>'+(q[4]||q[1])+'</small>';
   f.className='fb good';
   playCorrectSound();
-  setTimeout(()=>speak('Correct!'),700);
+  setTimeout(()=>speak('Correct!',null,()=>speak(q[4]||q[1])),700);
  }else{
-  f.textContent='Good try! The answer is: '+q[1];
+  f.innerHTML='Good try!<small>'+(q[4]||q[1])+'</small>';
   f.className='fb try';
-  speak('Good try. The answer is '+q[1]);
+  speak('Good try.',null,()=>speak(q[4]||q[1]));
  }
 
  document.querySelectorAll('#options .opt').forEach(x=>{
@@ -491,6 +602,10 @@ $('question').onkeydown=e=>{
   e.preventDefault();
   speak(data[index][0]);
  }
+};
+
+$('feedback').onclick=()=>{
+ if(done)speak(data[index][4]||data[index][1]);
 };
 
 $('next').onclick=()=>{
@@ -515,6 +630,75 @@ $('again').onclick=()=>{
  $('qbox').hidden=false;
  render();
 };
+
+// FIND IT GAME
+
+let hideAt=0,tries=0,found=false,busyRun=-1;
+
+function hhide(){
+ stopTalk();
+ hideAt=Math.floor(Math.random()*hunt.spots.length);
+ tries=0;
+ found=false;
+ busyRun=-1;
+ $('hq').hidden=true;
+ $('ha').hidden=true;
+ $('htip').textContent=`Find the ${hunt.thing[1]}! ${hunt.thing[0]} Tap a picture to look.`;
+ const g=$('hgrid');
+ g.innerHTML='';
+ hunt.spots.forEach(([e,n],i)=>{
+  const b=document.createElement('button');
+  b.className='spot';
+  b.innerHTML=`<span class="ic">${e}</span><span>${n}</span>`;
+  b.onclick=()=>hlook(b,i);
+  g.appendChild(b);
+ });
+}
+
+function hlook(b,i){
+ if(found||b.classList.contains('no')||busyRun===run)return;
+ const [,n,p]=hunt.spots[i];
+ const hit=i===hideAt;
+ const q=`Is it ${p} the ${n}?`;
+ const a=hit?`Yes, it is. The ${hunt.thing[1]} is ${p} the ${n}.`:"No, it isn't.";
+ const talking='speechSynthesis' in window;
+
+ tries++;
+ $('hqt').textContent=q;
+ $('hq').hidden=false;
+ $('ha').hidden=true;
+
+ const reveal=()=>{
+  const my=run;
+  $('hat').textContent=a;
+  $('ha').hidden=false;
+  if(hit){
+   found=true;
+   b.classList.add('yes');
+   const f=document.createElement('span');
+   f.className='fl p-'+p.replace(/ /g,'-');
+   f.textContent=hunt.thing[0];
+   b.appendChild(f);
+   $('htip').textContent=`⭐ You found it in ${tries} ${tries===1?'try':'tries'}!`;
+   playCorrectSound();
+  }else b.classList.add('no');
+  if(!talking)return;
+  const ans=()=>{
+   speak(a,'girl',()=>{busyRun=-1});
+   busyRun=run;
+  };
+  if(hit)setTimeout(()=>{if(my===run)ans()},600);
+  else ans();
+ };
+
+ if(talking){
+  speak(q,'boy',reveal);
+  busyRun=run;
+ }else reveal();
+}
+
+$('hbtn').onclick=hhide;
+hhide();
 
 // GRAMMAR
 
@@ -563,11 +747,11 @@ function gchoose(b,t,g){
   f.textContent='⭐ Correct!';
   f.className='fb good';
   playCorrectSound();
-  setTimeout(()=>speak('Correct!'),700);
+  setTimeout(()=>speak('Correct!',null,()=>speak(gtext(g,g[1]))),700);
  }else{
   f.textContent='Good try! The answer is: '+g[1];
   f.className='fb try';
-  speak('Good try. '+gtext(g,g[1]));
+  speak('Good try.',null,()=>speak(gtext(g,g[1])));
  }
 
  document.querySelectorAll('#gopts .opt').forEach(x=>{
